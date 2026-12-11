@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "second-moment-protection"
+dynamic = ["version"]
+description = "Which of two opposing lessons holds when a model is trained with Adam"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Shrey Biswas" }]
+requires-python = ">=3.12"
+dependencies = ["numpy>=2", "torch"]
+
+[project.optional-dependencies]
+figures = ["matplotlib"]
+test = ["pytest", "ruff", "matplotlib"]
+
+[tool.setuptools]
+packages = ["second_moment_protection"]
+
+[tool.setuptools.dynamic]
+version = { attr = "second_moment_protection.__version__" }
+
+[tool.pytest.ini_options]
+pythonpath = [".", "figures"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = [".", "figures"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP"]
